@@ -1,0 +1,6 @@
+* text=auto eol=lf
+# Preserve exact source bytes for the Colab integrity check.
+data/*.csv -text
+*.png binary
+reports/*.html linguist-generated=true
+outputs/figures/*.png linguist-generated=true

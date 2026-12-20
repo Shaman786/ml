@@ -1,0 +1,52 @@
+# Local Python environments and build tools
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.uv-cache/
+.coverage
+htmlcov/
+build/
+dist/
+
+# Local drafts, notebook autosaves and IDE state
+/archive/
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.log
+*.zip
+
+# Machine credentials and local settings
+.env
+.env.*
+!.env.example
+.aws/
+.codex/
+.agents/
+*.pem
+*.key
+credentials*.json
+secrets*.json
+token*.json
+
+# Only the two course datasets and generated teaching assets belong in Git.
+*.csv
+/data/*
+!/data/student-mat.csv
+!/data/student_performance_prediction.csv
+!/data/DATASET_PROFILE.md
+/outputs/*
+!/outputs/figures/
+/outputs/figures/*
+!/outputs/figures/fig_*.png
+/reports/*
+!/reports/student_performance_ml.html

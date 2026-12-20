@@ -1,17 +1,72 @@
 # CS405PC · Can we predict who will pass mathematics?
 
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Shaman786/ml/blob/main/notebooks/student_performance_ml.ipynb)
-[View the executed notebook](notebooks/student_performance_ml.ipynb) · [Teaching guide](docs/PROJECT_OVERVIEW.md) · [Syllabus coverage](docs/COVERAGE.md) · [Download the full project](https://github.com/Shaman786/ml/archive/refs/heads/main.zip)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Shaman786/ml/blob/main/notebooks/01_ml_basics.ipynb)
+[Beginner notebook](notebooks/01_ml_basics.ipynb) · [Class guide](docs/BEGINNER_GUIDE.md) · [Full Units I and II notebook](notebooks/student_performance_ml.ipynb) · [Syllabus coverage](docs/COVERAGE.md) · [Download the full project](https://github.com/Shaman786/ml/archive/refs/heads/main.zip)
 
-A practical lab for Units I and II of the R25 B.Tech. CSE (Data Science) Machine Learning syllabus. Explore two student cohorts through 12 sections, 44 syllabus topics and 26 figures.
+**New to Python? Start with the six beginner classes.** Learn how to read one row of a table, clean errors, choose clues, train a model, check its mistakes and test a hypothesis. Each lesson has a small exercise. The Colab badge and the Python launcher both open this version.
+
+The [full reference lab](docs/PROJECT_OVERVIEW.md) covers 44 syllabus topics in 12 sections. Open it with `python run.py --reference` (use `python3` on macOS or Linux), or [open the reference in Colab](https://colab.research.google.com/github/Shaman786/ml/blob/main/notebooks/student_performance_ml.ipynb).
 
 ## Choose how to open the lab
 
 - **Google Colab** — Click the badge above, connect to a standard CPU runtime and choose **Runtime → Run all**. The first code cell installs the extras and fetches both CSVs from this repository. No Drive mount or GitHub token is needed. Save a copy to Drive to keep your edits.
-- **Jupyter Notebook** — Clone the repository or extract the complete ZIP. Follow the [local setup](#local-setup) below. Keep the data folder alongside the notebooks folder.
+- **Jupyter Notebook** — Extract the ZIP and follow the [Python setup](#local-setup). Keep the data folder alongside the notebooks folder.
 - **Offline reading** — Download the [HTML report](https://raw.githubusercontent.com/Shaman786/ml/main/reports/student_performance_ml.html) and open it in a browser. If the browser displays the source, save the link as an HTML file. The report includes expandable code and the figures.
 
-## Main finding
+## Local setup
+
+**Start with Python only.** Use a current 64-bit [Python](https://www.python.org/downloads/) 3.12, 3.13 or 3.14 installation with the standard `venv` and `pip` tools. Python 3.14.1 is excluded by NetworkX, and the pinned pgmpy release does not support Python 3.15. Git, uv and a separate Jupyter installation are optional.
+
+1. [Download the project ZIP](https://github.com/Shaman786/ml/archive/refs/heads/main.zip) and extract it.
+2. Open a terminal in the extracted folder containing `run.py` and `requirements.txt`.
+3. Run the command for your computer.
+
+| Computer | Start the notebook |
+|---|---|
+| Windows PowerShell or Command Prompt | `py run.py` or `python run.py` |
+| macOS or Linux | `python3 run.py` |
+
+The [launcher](run.py) creates a local `.venv`, installs [requirements.txt](requirements.txt) with pip and opens the notebook in your browser. The first run needs internet access and may take several minutes. Press **Shift + Enter** to run one cell at a time. Stop the server with **Ctrl+C** in the terminal. Use the same start command next time to reuse the environment.
+
+If you have multiple Python versions, select one explicitly with `py -3.14 run.py` on Windows or `python3.14 run.py` on macOS and Linux. If your Linux distribution omits `venv`, install its matching Python venv package first.
+
+### Install without opening a browser
+
+Run `py run.py --setup-only` on Windows or `python3 run.py --setup-only` on macOS and Linux. This also checks the installed dependencies. In an editor such as VS Code, select the Python interpreter inside `.venv` as the notebook kernel.
+
+### Manual setup with venv and pip
+
+These commands are an alternative to the launcher. They use the environment's Python directly, so shell activation and PowerShell execution policy changes are unnecessary.
+
+**Windows**
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m notebook notebooks/01_ml_basics.ipynb
+```
+
+If your Windows installation uses `python` instead of `py`, use `python -m venv .venv` for the first command.
+
+**macOS or Linux**
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m notebook notebooks/01_ml_basics.ipynb
+```
+
+### Rebuild and check the results
+
+To execute both notebooks from top to bottom, regenerate the HTML and check all 44 topics, run `py run.py --rebuild` on Windows or `python3 run.py --rebuild` on macOS and Linux. This overwrites the saved notebook outputs, dataset profile, figures and HTML report. Save any unsaved notebook edits first.
+
+The two CSVs are included for offline use after installation. The verifier checks the syllabus IDs, execution sequence, evidence and embedded figures. If you change the datasets, review the interpretations and audit again.
+
+## Beginner result
+
+The beginner model uses four inputs and one test set. It predicts 69 of 79 outcomes correctly (87.3%). The majority baseline gets 53 right (67.1%). The reference notebook below uses more features and five folds, so its scores answer a different question.
+
+## Reference lab findings
 
 Earlier grades account for much of the predictive performance on the 395-student mathematics cohort. On identical stratified five-fold splits, logistic regression averaged **92.66% with G1 and G2** and **69.11% after removing both**. Always predicting a pass scored **67.09%**. The difference of 23.5 percentage points describes this cohort.
 
@@ -24,7 +79,7 @@ Earlier grades account for much of the predictive performance on the 395-student
 
 The simpler fixed logistic model slightly outscored tuned v2. That small difference does not establish a dependable advantage. The original cohort shows little evidence of useful prediction.
 
-## Classroom route
+## Reference lab route
 
 | Unit | Sections | Questions to investigate |
 |---|---|---|
@@ -39,51 +94,14 @@ The [coverage audit](docs/COVERAGE.md) maps all 44 topics to cell positions and 
 
 | Path | Contents |
 |---|---|
-| [notebooks/](notebooks/) | The executed teaching notebook used in Jupyter and Colab |
+| [notebooks/](notebooks/) | Beginner lessons and the full reference lab for Jupyter and Colab |
 | [data/](data/) | Two CSVs and the generated dataset profile |
 | [docs/](docs/) | Five- and six-class schedules, project plan and coverage audit |
 | [reports/](reports/) | Portable HTML reading copy |
 | [outputs/figures/](outputs/figures/) | 26 classroom figures as PNG files |
 | [scripts/](scripts/) | HTML exporter and project verifier |
-| [pyproject.toml](pyproject.toml), [uv.lock](uv.lock), [requirements.txt](requirements.txt) | Local Python environment and pinned dependencies |
-
-## Local setup
-
-With Git and uv installed, run the following. If you already extracted the ZIP, open a terminal in its top-level directory and start at `uv sync`.
-
-```sh
-git clone https://github.com/Shaman786/ml.git
-cd ml
-uv sync --locked
-uv run --locked jupyter notebook notebooks/student_performance_ml.ipynb
-```
-
-Choose **Run → Run All Cells**. For JupyterLab, use `uv run --locked jupyter lab` and open the notebook in `notebooks/`. The notebook finds the CSVs whether the working directory is the project root or `notebooks/`.
-
-For pip on Linux or macOS, use Python 3.14 and run the following from the project root.
-
-```sh
-python3.14 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-jupyter notebook notebooks/student_performance_ml.ipynb
-```
-
-The local lockfile targets Python 3.14. Colab uses its own runtime and the notebook setup cell. The full local environment includes Jupyter and the export tools.
-
-## Rebuild and check the results
-
-Run these commands from the project root. With an activated pip environment, omit `uv run --locked`.
-
-```sh
-uv run --locked jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=180 notebooks/student_performance_ml.ipynb
-uv run --locked python scripts/export_html.py
-uv run --locked python scripts/verify_project.py
-```
-
-A local run takes about 75 seconds on the test machine. Both CSVs are included for offline use after installing dependencies. The notebook regenerates the profile and figures. The exporter embeds the outputs, adds navigation and figure descriptions, and removes external scripts.
-
-The verifier checks the exact ID set, section order, execution sequence, coverage references, visible output markers and embedded figures. It verifies the supplied two-cohort run. If you change datasets, review both the interpretations and the audit again.
+| [run.py](run.py), [requirements.txt](requirements.txt) | Python launcher and pinned packages for pip |
+| [pyproject.toml](pyproject.toml), [uv.lock](uv.lock) | Project metadata and optional uv environment |
 
 ## Data and assumptions
 

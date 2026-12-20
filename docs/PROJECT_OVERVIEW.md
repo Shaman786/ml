@@ -10,6 +10,10 @@ The project follows those questions through **12 notebook sections covering 44 s
 
 Open the [offline HTML lab](../reports/student_performance_ml.html) to teach from the saved outputs. Each section link below opens the corresponding experiment. Use the [Jupyter notebook](../notebooks/student_performance_ml.ipynb) to change the code and rerun it.
 
+**First time using Python?** Follow the [beginner class guide](BEGINNER_GUIDE.md) first. This document covers the full reference notebook.
+
+To run locally, extract the complete ZIP and open a terminal in the folder containing [run.py](../run.py). Run `py run.py --reference` on Windows or `python3 run.py --reference` on macOS or Linux. The [Python setup guide](../README.md#local-setup) also gives manual venv and pip commands.
+
 ## Why the project uses two datasets
 
 | Dataset | What it contains | What students investigate |
@@ -93,6 +97,7 @@ Use the saved plots for longer experiments and run selected cells live. Ask stud
 
 | File | Purpose |
 |---|---|
+| [Launcher](../run.py) and [requirements](../requirements.txt) | Create the Python environment, install packages and open Jupyter |
 | [README.md](../README.md) | Environment setup, run commands, dataset sources and assumptions |
 | [COVERAGE.md](COVERAGE.md) | All 24 Unit I and 20 Unit II topics mapped to notebook cells and visible evidence |
 | [Dataset profile](../data/DATASET_PROFILE.md) | Column roles, missing counts, invalid values and target definitions |

@@ -3,13 +3,13 @@
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Shaman786/ml/blob/main/notebooks/01_ml_basics.ipynb)
 [Beginner notebook](notebooks/01_ml_basics.ipynb) · [Class guide](docs/BEGINNER_GUIDE.md) · [Full Units I and II notebook](notebooks/student_performance_ml.ipynb) · [Syllabus coverage](docs/COVERAGE.md) · [Download the full project](https://github.com/Shaman786/ml/archive/refs/heads/main.zip)
 
-**New to Python? Start with the six beginner classes.** Learn how to read one row of a table, clean errors, choose clues, train a model, check its mistakes and test a hypothesis. Each lesson has a small exercise. The Colab badge and the Python launcher both open this version.
+**New to Python? Start with the six beginner classes.** Learn how to read one row of a table, clean errors, choose clues, train a model, check its mistakes and test a hypothesis. Each lesson has a small exercise. [See all 44 Unit I and II topics by class](docs/BEGINNER_COVERAGE.md), including guided demonstrations for the harder topics. The Colab badge and the Python launcher both open this version.
 
 The [full reference lab](docs/PROJECT_OVERVIEW.md) covers 44 syllabus topics in 12 sections. Open it with `python run.py --reference` (use `python3` on macOS or Linux), or [open the reference in Colab](https://colab.research.google.com/github/Shaman786/ml/blob/main/notebooks/student_performance_ml.ipynb).
 
 ## Choose how to open the lab
 
-- **Google Colab** — Click the badge above, connect to a standard CPU runtime and choose **Runtime → Run all**. The first code cell installs the extras and fetches both CSVs from this repository. No Drive mount or GitHub token is needed. Save a copy to Drive to keep your edits.
+- **Google Colab** — Click the badge above, connect to a standard CPU runtime and choose **Runtime → Run all**. The beginner notebook uses the standard Colab libraries and reads each CSV from this repository when needed. No Drive mount or GitHub token is needed. Save a copy to Drive to keep your edits.
 - **Jupyter Notebook** — Extract the ZIP and follow the [Python setup](#local-setup). Keep the data folder alongside the notebooks folder.
 - **Offline reading** — Download the [HTML report](https://raw.githubusercontent.com/Shaman786/ml/main/reports/student_performance_ml.html) and open it in a browser. If the browser displays the source, save the link as an HTML file. The report includes expandable code and the figures.
 
@@ -64,7 +64,7 @@ The two CSVs are included for offline use after installation. The verifier check
 
 ## Beginner result
 
-The beginner model uses four inputs and one test set. It predicts 69 of 79 outcomes correctly (87.3%). The majority baseline gets 53 right (67.1%). The reference notebook below uses more features and five folds, so its scores answer a different question.
+The beginner model uses four inputs and one test set. It predicts 69 of 79 outcomes correctly (87.3%). The majority baseline gets 53 right (67.1%). The extra five-fold comparisons in Classes 4–6 use only training rows. Their scores are practice results. The reference lab below also uses a different feature set.
 
 ## Reference lab findings
 

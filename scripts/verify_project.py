@@ -95,7 +95,43 @@ def check_coverage(locations, visible):
     return statuses
 
 
+def check_beginner():
+    book = nbformat.read(ROOT / "notebooks/01_ml_basics.ipynb", as_version=4)
+    nbformat.validate(book)
+    classes = []
+    evidence = {}
+    for i, cell in enumerate(book.cells):
+        if cell.cell_type == "markdown":
+            heading = re.match(r"^## Class (\d+) ", cell.source)
+            if heading:
+                classes.append(int(heading[1]))
+            continue
+        require(cell.execution_count == len(evidence) + 1, f"Beginner execution order at {i}")
+        parts = []
+        for output in cell.outputs:
+            require(output.output_type != "error", f"Beginner error at {i}")
+            if output.get("name") == "stderr":
+                continue
+            data = output.get("data", {})
+            parts.extend([output.get("text", ""), data.get("text/plain", "")])
+            if data.get("image/png"):
+                parts.append("image/png")
+        evidence[i] = (len(classes), "\n".join(parts))
+    require(classes == list(range(1, 7)), f"Unexpected classes {classes}")
+    seen = set()
+    for line in (ROOT / "docs/BEGINNER_COVERAGE.md").read_text(encoding="utf-8").splitlines():
+        if line.startswith("| U"):
+            topic, title, lesson, index, marker = map(str.strip, line.strip("|").split("|"))
+            require(topic in EXPECTED - seen and title and marker, f"Invalid beginner row {topic}")
+            actual, text = evidence[int(index)]
+            require(actual == int(lesson) and marker in text, f"Check beginner evidence for {topic}")
+            seen.add(topic)
+    require(seen == EXPECTED, f"Missing beginner topics {EXPECTED - seen}")
+    print(f"Beginner lab passed. 6 classes, {len(evidence)} code cells, {len(seen)} topics")
+
+
 def main():
+    check_beginner()
     book = nbformat.read(ROOT / "notebooks" / (STEM + ".ipynb"), as_version=4)
     count, images, locations, visible = inspect_notebook(book)
     statuses = check_coverage(locations, visible)

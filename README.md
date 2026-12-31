@@ -1,5 +1,7 @@
 # CS405PC · Can we predict who will pass mathematics?
 
+**[Start here · Instructor guide and file locations](docs/START_HERE.md)**
+
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Shaman786/ml/blob/main/notebooks/01_ml_basics.ipynb)
 [Beginner notebook](notebooks/01_ml_basics.ipynb) · [Class guide](docs/BEGINNER_GUIDE.md) · [Full Units I and II notebook](notebooks/student_performance_ml.ipynb) · [Syllabus coverage](docs/COVERAGE.md) · [Download the full project](https://github.com/Shaman786/ml/archive/refs/heads/main.zip)
 

@@ -9,6 +9,14 @@
 
 The [full reference lab](docs/PROJECT_OVERVIEW.md) covers 44 syllabus topics in 12 sections. Open it with `python run.py --reference` (use `python3` on macOS or Linux), or [open the reference in Colab](https://colab.research.google.com/github/Shaman786/ml/blob/main/notebooks/student_performance_ml.ipynb).
 
+## Three introductory Colab notebooks
+
+Start here for Python practice. Each notebook runs independently and includes exercises with worked answers. The first two use small examples. The third loads the practice CSV automatically.
+
+1. [DataFrame operations for cleaning](https://colab.research.google.com/github/Shaman786/ml/blob/main/notebooks/foundations/01_dataframe_operations.ipynb)
+2. [NumPy arrays for machine learning](https://colab.research.google.com/github/Shaman786/ml/blob/main/notebooks/foundations/02_numpy_for_ml.ipynb)
+3. [Data cleaning with 40,000 practice records](https://colab.research.google.com/github/Shaman786/ml/blob/main/notebooks/foundations/03_data_cleaning.ipynb)
+
 ## Choose how to open the lab
 
 - **Google Colab** — Click the badge above, connect to a standard CPU runtime and choose **Runtime → Run all**. The beginner notebook uses the standard Colab libraries and reads each CSV from this repository when needed. No Drive mount or GitHub token is needed. Save a copy to Drive to keep your edits.
